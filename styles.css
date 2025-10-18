@@ -1,0 +1,113 @@
+/* styles.css - simple stopwatch styles */
+
+/* Basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background: #f5f7fb; color: #0b1220; }
+
+/* Visually hidden for accessibility */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+  border: 0; padding: 0; margin: -1px;
+}
+
+/* Container */
+.container {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Stopwatch card */
+.stopwatch {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 8px 36px rgba(10,16,30,0.08);
+  text-align: center;
+}
+
+/* Time display */
+.display {
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+  color: #0b1220;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(11,18,32,0.06);
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  min-width: 92px;
+  transition: transform 130ms ease, box-shadow 130ms ease, background 130ms ease;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(11,95,255,0.06); }
+.btn:disabled { opacity: 0.52; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Primary (start/pause) */
+.btn.primary {
+  background: linear-gradient(180deg,#0b5fff,#0b4be6);
+  color: white;
+  border: none;
+  min-width: 110px;
+}
+
+/* Laps list */
+.laps {
+  margin-top: 6px;
+  max-height: 220px;
+  overflow: auto;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(11,18,32,0.04);
+}
+
+.laps-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 4px;
+}
+
+.lap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(11,18,32,0.02);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Highlight best/worst lap (will be toggled by JS) */
+.lap.best { background: rgba(64,196,255,0.13); color: #0066b3; }
+.lap.worst { background: rgba(255,150,120,0.12); color: #a43a00; }
+
+.notes { margin-top: 12px; color: rgba(11,18,32,0.6); }
+kbd {
+  background: rgba(11,18,32,0.06);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
